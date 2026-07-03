@@ -20,6 +20,8 @@ import ListPoints from '../../components/ListPoints/ListPoints';
 import InfoAskWindow from '../../components/Modal/InfoAskWindow';
 import { HeaderTitleComponentNoBg } from '../../components/Headers/HeaderTitleComponentNoBg';
 import { DefaultBtnOutline } from '../../components/Buttons/DefaultBtnOutline';
+import { DropDownList } from '../../components/DropDownList';
+
 
 //functions && features && slice
 import { askResetTender, height, promptSuccCrTend, width } from '../../util/helperConst';
@@ -33,6 +35,15 @@ import { uploadImages } from '../../store/features/Upload/uploadfiles';
 import { post } from '../../store/features/api/user-api';
 import { setUserFormDataFromDB } from '../../store/features/api/userInfoForms';
 
+const VehicleTypes = [
+    'Тент',
+    'Рефрижератор',
+    'Изотерм',
+    'Бортовой',
+    'Контейнер',
+    'Самосвал',
+]
+
 const CreateTenderScreen = ({route,navigation}) => {
   console.log('\x1b[34m%s %s\x1b[0m \x1b[34m%s', 'screens > CreateTender > CreateTenderScreen.js', 'route:',route);
   const mapViewRef = useRef(null)
@@ -45,6 +56,7 @@ const CreateTenderScreen = ({route,navigation}) => {
   const userProfile = useSelector((state) => state.login.userProfileInfo)
   const {userFormsInfo, } = useSelector((state) => state.login)
   // console.log('userProfile', userProfile)
+
   const [title, setTitle] = useState('')
   const [description, setDiscription] = useState('')
   const [sum, setSum] = useState(0)
@@ -60,10 +72,12 @@ const CreateTenderScreen = ({route,navigation}) => {
   const [coordinates, setCoordinates] = useState([])
   const [isDisableBtn, setIsDisableBtn] = useState(true)
   const [isAskResetVisible, setIsAskResetVisible] = useState(false)
-  const [isLoading, setIsLoading] = useState(false)
   const [isSuccessedCreate, setIsSuccessedCreate] = useState(false)
   const [isShowReset, setIsShowReset] = useState(false)
   const [tenderDataToNav,setTenderDataToNav] = useState(null)
+  const [vehicleType, setVehicleType] = useState(null)
+  const [isLoading, setIsLoading] = useState(false)
+
   const dispatch = useDispatch()
   // console.log('dataTender', JSON.stringify(dataTender,null,2) )
   // console.log('dataTender',JSON.stringify(dataTender.startPoints,null,2) )
@@ -139,6 +153,7 @@ const CreateTenderScreen = ({route,navigation}) => {
       dispatch(onResetTender()) 
       setTitle('')
       setDiscription('')
+      setVehicleType(null)
       setSum(0)
       setSumWeight(0)
       setIsDisableBtn(true)
@@ -278,6 +293,11 @@ const CreateTenderScreen = ({route,navigation}) => {
   }
   // console.log('text', JSON.stringify(dataTender.startPoints,null,2))
 
+  const handleSelectvehicleType = (item) => {
+    dispatch(setInfoTender({ type: 'vehicleType', data: item }))
+    setVehicleType(item)
+  }
+
   const handleCreateTender = async() => {
     Keyboard.dismiss()
     setIsLoading(true)
@@ -300,6 +320,7 @@ const CreateTenderScreen = ({route,navigation}) => {
         'name':  dataTender.data?.name?.trim(),
         'description':  dataTender.data?.description?.trim(),
         'price': sum,
+        'vehicleType': dataTender.data?.vehicleType,
         'startPoints': updatedStartPoints, //dataTender.startPoints,
         'endPoints':  dataTender.endPoints,
         'route':  routeInfo,
@@ -388,14 +409,15 @@ const CreateTenderScreen = ({route,navigation}) => {
     if(title !== null && title!==undefined && title?.trim()?.length > 0 &&
       sum !== null && sum !==undefined && sum > 0 &&
       dataTender.startPoints?.length > 0 &&
-      dataTender.endPoints?.length > 0
+      dataTender.endPoints?.length > 0 &&
+      vehicleType !== null && vehicleType !== undefined
       ) {
         // console.log('useEffect disable', isDisableBtn)
       setIsDisableBtn(false)
     } else {
       setIsDisableBtn(true)
     }
-  },[dataTender,title,description,sum])
+  },[dataTender,title,description,sum,vehicleType])
 
   //кнопка сброса
   useEffect(()=>{
@@ -716,7 +738,18 @@ const CreateTenderScreen = ({route,navigation}) => {
 
                       </View>
                     </View>
-                        
+                    <View style={[styles.whiteComponent, mainstyles.shadowPr10, { marginBottom: 20 }]}>
+                      <View style={styles.transportDropdownWrapper}>
+                        <DropDownList
+                          value={vehicleType}
+                          setValue={handleSelectvehicleType}
+                          placeholder="Тип транспорта*"
+                          data={VehicleTypes}
+                          resetable
+                          absolute
+                        />
+                      </View>
+                    </View>
                     <View style={[styles.whiteComponent,mainstyles.shadowPr10,styles.titleSection,]}>
                       <View style={styles.titleDisct}>
                         <TextInput 
@@ -941,6 +974,10 @@ const styles = StyleSheet.create({
     position: 'absolute',
     top: 12,
     right: 20
+  },
+  transportDropdownWrapper: {
+    padding: 6,
+    paddingHorizontal: 10,
   },
 })
 

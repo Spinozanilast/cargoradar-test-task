@@ -640,10 +640,10 @@ export const TabNavigation = ({navigation}) => {
   },[isConnectedInternet])
 
   //!!данные профиля
-  useEffect(() => {
-    getUserFormDataFromDB(dispatch)
-    getJsonDataPrompt(dispatch,setJsonDataPrompt,setJsonDataPromptErr)
-  },[])
+  // useEffect(() => {
+  //   getUserFormDataFromDB(dispatch)
+  //   getJsonDataPrompt(dispatch,setJsonDataPrompt,setJsonDataPromptErr)
+  // },[])
 
   useEffect(() => {
     if(userProfileInfo !== null) {
@@ -659,14 +659,14 @@ export const TabNavigation = ({navigation}) => {
   },[role])
   
   //получение непрочитаных сообщений по апи
-  useEffect(() => {
-    console.log('useEffect getAllUnreadMsg ','checkUnreadMsgInformers:', checkUnreadMsgInformers,appStateVisible)
-    if(checkUnreadMsgInformers === true) {
-      console.log('useEffect getAllUnreadMsg in if','checkUnreadMsgInformers:', checkUnreadMsgInformers)
+  // useEffect(() => {
+  //   console.log('useEffect getAllUnreadMsg ','checkUnreadMsgInformers:', checkUnreadMsgInformers,appStateVisible)
+  //   if(checkUnreadMsgInformers === true) {
+  //     console.log('useEffect getAllUnreadMsg in if','checkUnreadMsgInformers:', checkUnreadMsgInformers)
 
-      getAllUnreadMsg(dispatch,role)
-    }
-  },[checkUnreadMsgInformers,role])
+  //     getAllUnreadMsg(dispatch,role)
+  //   }
+  // },[checkUnreadMsgInformers,role])
 
   //распределяет информеры по табам (каждый раз как добавляются информеры (с сокета или при загрузке))
   useEffect(() => {

@@ -107,6 +107,7 @@ export const AppNavigation = ({ navigation }) => {
     listenToNotifications(dispatch);
   }, []);
 
+
   //TODO добавить запрос формы и др данных до загрузки таб навигатора
   return (
     <NavigationContainer  
@@ -120,8 +121,9 @@ export const AppNavigation = ({ navigation }) => {
         {
           !isLogin ? (
             <>
-              <Stack.Screen name="AuthStack" component={AuthStack}/>
-              <Stack.Screen name="ProfileStack" component={ProfileStack}/>
+              <Stack.Screen name="TabNavigation" component={TabNavigation}/>
+              {/* <Stack.Screen name="AuthStack" component={AuthStack}/>
+              <Stack.Screen name="ProfileStack" component={ProfileStack}/> */}
             </>
           ) : (
             <>
